@@ -1,1 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>Swipe & Style</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f8f5f0;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+header {
+  padding: 25px;
+  text-align: center;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+}
+
+main {
+  max-width: 500px;
+  margin: auto;
+  padding: 15px 15px 100px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 20px;
+  padding: 12px 18px;
+  margin: 5px;
+  background: #e65378;
+  color: white;
+  cursor: pointer;
+}
+
+select, input {
+  margin: 10px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.grid img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f4f4f4;
+  border-radius: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+.actions button {
+  font-size: 25px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+}
+
+nav button {
+  background: transparent;
+  color: #333;
+  font-size: 12px;
+  padding: 8px;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Swipe & Style</h1>
+  <p>Ton dressing, tes tenues, ton style.</p>
+</header>
+
+<main>
+
+<section id="discover">
+  <div class="card">
+    <h2>Découvrir une tenue</h2>
+    <div id="outfit"></div>
+    <p id="message"></p>
+  </div>
+
+  <div class="actions">
+    <button onclick="vote(false)">❌</button>
+    <button onclick="vote(true)">❤️</button>
+  </div>
+</section>
+
+<section id="wardrobe" class="hidden">
+  <div class="card">
+    <h2>Ajouter un vêtement</h2>
+
+    <select id="category">
+      <option>Haut</option>
+      <option>Bas</option>
+      <option>Chaussures</option>
+      <option>Veste</option>
+      <option>Accessoire</option>
+    </select>
+
+    <input type="file"
+      id="photo"
+      accept="image/*"
+      multiple>
+
+    <button onclick="addClothes()">
+      Ajouter
+    </button>
+  </div>
+
+  <h2>Ma garde-robe</h2>
+  <div id="clothes" class="grid"></div>
+</section>
+
+<section id="favorites" class="hidden">
+  <h2>Tenues sauvegardées</h2>
+  <div id="savedOutfits"></div>
+</section>
+
+<section id="later" class="hidden">
+  <h2>À recombiner</h2>
+  <div id="rejectedOutfits"></div>
+  <button onclick="generateOutfits();show('discover')">
+    Reproposer des tenues
+  </button>
+</section>
+
+</main>
+
+<nav>
+  <button onclick="show('discover')">❤️ Découvrir</button>
+  <button onclick="show('wardrobe')">👕 Dressing</button>
+  <button onclick="show('favorites')">⭐ Favoris</button>
+  <button onclick="show('later')">🔄 À revoir</button>
+</nav>
+
+<script>
+let db;
+let clothes = [];
+let outfits = [];
+let saved = [];
+let rejected = [];
+let current = 0;
+
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("SwipeStyleDB", 1);
+
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      database.createObjectStore("clothes", {
+        keyPath: "id"
+      });
+      database.createObjectStore("saved", {
+        keyPath: "id"
+      });
+      database.createObjectStore("rejected", {
+        keyPath: "id"
+      });
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function getAll(store) {
+  return new Promise((resolve, reject) => {
+    const request = db.transaction(store)
+      .objectStore(store).getAll();
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function saveItem(store, item) {
+  return new Promise((resolve, reject) => {
+    const request = db.transaction(store, "readwrite")
+      .objectStore(store).put(item);
+
+    request.onsuccess = resolve;
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function imageURL(item) {
+  return URL.createObjectURL(item.photo);
+}
+
+function outfitKey(pieces) {
+  return pieces.map(p => p.id).sort().join("-");
+}
+
+async function addClothes() {
+  const files = document.getElementById("photo").files;
+  const category = document.getElementById("category").value;
+
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) continue;
+
+    const item = {
+      id: crypto.randomUUID(),
+      category,
+      photo: file
+    };
+
+    await saveItem("clothes", item);
+    clothes.push(item);
+  }
+
+  document.getElementById("photo").value = "";
+
+  renderClothes();
+  generateOutfits();
+}
+
+function renderClothes() {
+  const container = document.getElementById("clothes");
+
+  container.innerHTML = clothes.map(item => 
+    <div>
+      <img src="${imageURL(item)}">
+      <p>${item.category}</p>
+    </div>
+  ).join("");
+}
+
+function generateOutfits() {
+  const tops = clothes.filter(c => c.category === "Haut");
+  const bottoms = clothes.filter(c => c.category === "Bas");
+  const shoes = clothes.filter(c => c.category === "Chaussures");
+  const jackets = clothes.filter(c => c.category === "Veste");
+
+  outfits = [];
+
+  const savedKeys = new Set(saved.map(s => s.id));
+
+  for (const top of tops) {
+    for (const bottom of bottoms) {
+      for (const shoe of shoes) {
+        const basic = [top, bottom, shoe];
+
+        if (!savedKeys.has(outfitKey(basic))) {
+          outfits.push(basic);
+        }
+
+        for (const jacket of jackets) {
+          const combination = [...basic, jacket];
+
+          if (!savedKeys.has(outfitKey(combination))) {
+            outfits.push(combination);
+          }
+        }
+      }
+    }
+  }
+
+  outfits.sort(() => Math.random() - 0.5);
+  current = 0;
+  renderOutfit();
+}
+
+function outfitHTML(pieces) {
+  return 
+    <div class="grid">
+      ${pieces.map(p => 
+        <div>
+          <img src="${imageURL(p)}">
+          <p>${p.category}</p>
+        </div>
+      ).join("")}
+    </div>
+  ;
+}
+
+function renderOutfit() {
+  const container = document.getElementById("outfit");
+
+  if (!outfits[current]) {
+    container.innerHTML =
+      "<p>Ajoute un haut, un bas et des chaussures, ou relance les combinaisons.</p>";
+    return;
+  }
+
+  container.innerHTML = outfitHTML(outfits[current]);
+}
+
+async function vote(liked) {
+  const pieces = outfits[current];
+  if (!pieces) return;
+
+  const entry = {
+    id: outfitKey(pieces),
+    pieceIds: pieces.map(p => p.id)
+  };
+
+  if (liked) {
+    await saveItem("saved", entry);
+    saved = saved.filter(s => s.id !== entry.id);
+    saved.push(entry);
+  } else {
+    await saveItem("rejected", entry);
+    rejected = rejected.filter(r => r.id !== entry.id);
+    rejected.push(entry);
+  }
+
+  current++;
+  renderOutfit();
+  renderCollections();
+}
+
+function findPieces(entry) {
+  return entry.pieceIds
+    .map(id => clothes.find(c => c.id === id))
+    .filter(Boolean);
+}
+
+function renderCollections() {
+  document.getElementById("savedOutfits").innerHTML =
+    saved.map(entry => 
+      <div class="card">
+        ${outfitHTML(findPieces(entry))}
+      </div>
+    ).join("");
+
+  document.getElementById("rejectedOutfits").innerHTML =
+    rejected.map(entry => 
+      <div class="card">
+        ${outfitHTML(findPieces(entry))}
+      </div>
+    ).join("");
+}
+
+function show(section) {
+  ["discover", "wardrobe", "favorites", "later"]
+    .forEach(id => {
+      document.getElementById(id).classList.add("hidden");
+    });
+
+  document.getElementById(section).classList.remove("hidden");
+
+  if (section === "favorites" || section === "later") {
+    renderCollections();
+  }
+}
+
+async function initialize() {
+  try {
+    db = await openDatabase();
+
+    [clothes, saved, rejected] = await Promise.all([
+      getAll("clothes"),
+      getAll("saved"),
+      getAll("rejected")
+    ]);
+
+    renderClothes();
+    generateOutfits();
+    renderCollections();
+  } catch (error) {
+    console.error(error);
+    document.getElementById("message").textContent =
+      "Impossible d'ouvrir le stockage local.";
+  }
+}
+
+initialize();
+</script>
+
+</body>
+</html>
 
