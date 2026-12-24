@@ -2,720 +2,417 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f5f0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Swipe & Style">
-
 <title>Swipe & Style</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #f8f5f0;
-  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-  color: #333;
-}
-
-header {
-  padding: 28px 20px 12px;
-  text-align: center;
-}
-
-h1 {
-  font-family: Georgia, serif;
-  font-size: 38px;
-  margin-bottom: 10px;
-}
-
-header p {
-  color: #777;
-  font-size: 14px;
-}
-
-main {
-  max-width: 500px;
-  margin: auto;
-  padding: 15px 15px 110px;
-}
-
-h2 {
-  font-size: 23px;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 22px;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-}
-
-button {
-  border: none;
-  border-radius: 20px;
-  padding: 12px 18px;
-  margin: 5px;
-  background: #e65378;
-  color: white;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-button:active {
-  opacity: 0.7;
-}
-
-select {
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 12px;
-  border: 1px solid #ddd;
-  background: white;
-}
-
-input[type="file"] {
-  width: 100%;
-  margin: 15px 0;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.item {
-  background: #fafafa;
-  border-radius: 14px;
-  overflow: hidden;
-  text-align: center;
-  padding-bottom: 8px;
-}
-
-.item img {
-  width: 100%;
-  height: 180px;
-  object-fit: contain;
-  background: #f1f1f1;
-}
-
-.item p {
-  font-size: 13px;
-  margin: 8px 0;
-}
-
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  margin: 25px 0;
-}
-
-.actions button {
-  font-size: 28px;
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: white;
-  color: #333;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
-}
-
-.actions .like {
-  background: #e65378;
-  color: white;
-}
-
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: white;
-  display: flex;
-  justify-content: space-around;
-  padding: 12px 2px calc(12px + env(safe-area-inset-bottom));
-  border-top: 1px solid #eee;
-  z-index: 100;
-}
-
-nav button {
-  background: transparent;
-  color: #777;
-  font-size: 12px;
-  padding: 8px 4px;
-  margin: 0;
-}
-
-nav button.active {
-  color: #e65378;
-  font-weight: bold;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.empty {
-  color: #888;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.small {
-  font-size: 12px;
-  color: #888;
-}
-
-.danger {
-  background: #eee;
-  color: #555;
-  font-size: 12px;
-}
+{box-sizing:border-box}
+body{margin:0;background:#f8f5f0;color:#333;font-family:-apple-system,Arial,sans-serif}
+header{text-align:center;padding:25px 15px 10px}
+h1{font-family:Georgia,serif;font-size:38px;margin:10px 0}
+header p{color:#888;font-size:14px}
+main{max-width:500px;margin:auto;padding:15px 15px 110px}
+h2{font-size:23px}
+.card{background:white;border-radius:22px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #00000008}
+button{border:0;border-radius:20px;background:#e65378;color:white;padding:12px 18px;margin:5px;font-size:14px}
+button:active{opacity:.7}
+select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;background:white}
+input[type=file]{width:100%;margin:15px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#fafafa;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px}
+.item img{width:100%;height:180px;object-fit:contain;background:#f1f1f1}
+.item p{font-size:13px;margin:8px 0}
+.actions{display:flex;justify-content:center;gap:25px;margin:25px 0}
+.actions button{font-size:28px;width:68px;height:68px;border-radius:50%;background:white;color:#333;box-shadow:0 3px 12px #00000015}
+.actions .like{background:#e65378;color:white}
+nav{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:12px 2px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eee;z-index:100}
+nav button{background:transparent;color:#777;font-size:12px;padding:8px 4px;margin:0}
+nav button.active{color:#e65378;font-weight:bold}
+.hidden{display:none!important}
+.empty{color:#888;font-size:14px;line-height:1.6}
+.small{font-size:12px;color:#888}
+.danger{background:#eee;color:#555;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>Swipe & Style</h1>
-  <p>Ton dressing, tes tenues, ton style.</p>
+<h1>Swipe & Style</h1>
+<p>Ton dressing, tes tenues, ton style.</p>
 </header>
 
 <main>
 
-<!-- DECOUVRIR -->
-
 <section id="discover">
-
-  <div class="card">
-    <h2>Découvrir une tenue</h2>
-    <div id="outfit"></div>
-    <p id="message" class="small"></p>
-  </div>
-
-  <div class="actions">
-    <button onclick="vote(false)" aria-label="Refuser">✕</button>
-    <button class="like" onclick="vote(true)" aria-label="Sauvegarder">♥</button>
-  </div>
-
-  <p class="small" style="text-align:center">
-    ✕ À recombiner plus tard · ♥ J'aime cette tenue
-  </p>
-
+<div class="card">
+<h2>Découvrir une tenue</h2>
+<div id="outfit"></div>
+<p id="message" class="small"></p>
+</div>
+<div class="actions">
+<button onclick="vote(false)">✕</button>
+<button class="like" onclick="vote(true)">♥</button>
+</div>
+<p class="small" style="text-align:center">
+✕ À recombiner plus tard · ♥ J'aime cette tenue
+</p>
 </section>
-
-<!-- DRESSING -->
 
 <section id="wardrobe" class="hidden">
-
-  <div class="card">
-    <h2>Ajouter des vêtements</h2>
-
-    <p class="empty">
-      Choisis une catégorie, puis ajoute une ou plusieurs photos.
-    </p>
-
-    <select id="category">
-      <option>Haut</option>
-      <option>Bas</option>
-      <option>Chaussures</option>
-      <option>Veste</option>
-      <option>Accessoire</option>
-    </select>
-
-    <input
-      type="file"
-      id="photo"
-      accept="image/"
-      multiple
-    >
-
-    <button onclick="addClothes()">
-      Ajouter à mon dressing
-    </button>
-
-    <p id="uploadMessage" class="small"></p>
-  </div>
-
-  <h2>Ma garde-robe (<span id="clothesCount">0</span>)</h2>
-
-  <div id="clothes" class="grid"></div>
-
+<div class="card">
+<h2>Ajouter des vêtements</h2>
+<p class="empty">Choisis une catégorie et ajoute tes photos.</p>
+<select id="category">
+<option>Haut</option>
+<option>Bas</option>
+<option>Chaussures</option>
+<option>Veste</option>
+<option>Accessoire</option>
+</select>
+<input type="file" id="photo" accept="image/*" multiple>
+<button onclick="addClothes()">Ajouter à mon dressing</button>
+<p id="uploadMessage" class="small"></p>
+</div>
+<h2>Ma garde-robe (<span id="clothesCount">0</span>)</h2>
+<div id="clothes" class="grid"></div>
 </section>
-
-<!-- FAVORIS -->
 
 <section id="favorites" class="hidden">
-
-  <h2>Tenues sauvegardées</h2>
-
-  <div id="savedOutfits"></div>
-
+<h2>Tenues sauvegardées</h2>
+<div id="savedOutfits"></div>
 </section>
 
-<!-- A REVOIR -->
-
 <section id="later" class="hidden">
-
-  <h2>À recombiner</h2>
-
-  <p class="empty">
-    Les vêtements des tenues refusées peuvent être
-    réutilisés dans d'autres combinaisons.
-  </p>
-
-  <div id="rejectedOutfits"></div>
-
-  <button onclick="retryOutfits()">
-    🔄 Reproposer des combinaisons
-  </button>
-
+<h2>À recombiner</h2>
+<p class="empty">Les vêtements refusés peuvent être utilisés dans d'autres tenues.</p>
+<div id="rejectedOutfits"></div>
+<button onclick="retryOutfits()">Reproposer des combinaisons</button>
 </section>
 
 </main>
 
 <nav>
-  <button id="nav-discover" class="active"
-    onclick="show('discover')">❤️ Découvrir</button>
-
-  <button id="nav-wardrobe"
-    onclick="show('wardrobe')">👕 Dressing</button>
-
-  <button id="nav-favorites"
-    onclick="show('favorites')">⭐ Favoris</button>
-
-  <button id="nav-later"
-    onclick="show('later')">🔄 À revoir</button>
+<button id="nav-discover" class="active" onclick="show('discover')">❤️ Découvrir</button>
+<button id="nav-wardrobe" onclick="show('wardrobe')">👕 Dressing</button>
+<button id="nav-favorites" onclick="show('favorites')">⭐ Favoris</button>
+<button id="nav-later" onclick="show('later')">🔄 À revoir</button>
 </nav>
 
 <script>
 "use strict";
 
-let db = null;
-let clothes = [];
-let outfits = [];
-let saved = [];
-let rejected = [];
-let current = 0;
+var db=null;
+var clothes=[];
+var outfits=[];
+var saved=[];
+var rejected=[];
+var current=0;
+var imageURLs=new Map();
 
-const imageURLs = new Map();
-
-/ BASE DE DONNEES /
-
-function openDatabase() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open("SwipeStyleDB", 1);
-
-    request.onupgradeneeded = () => {
-      const database = request.result;
-
-      if (!database.objectStoreNames.contains("clothes")) {
-        database.createObjectStore("clothes", {
-          keyPath: "id"
-        });
-      }
-
-      if (!database.objectStoreNames.contains("saved")) {
-        database.createObjectStore("saved", {
-          keyPath: "id"
-        });
-      }
-
-      if (!database.objectStoreNames.contains("rejected")) {
-        database.createObjectStore("rejected", {
-          keyPath: "id"
-        });
-      }
-    };
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+function openDatabase(){
+return new Promise(function(resolve,reject){
+var request=indexedDB.open("SwipeStyleDB",1);
+request.onupgradeneeded=function(){
+var database=request.result;
+["clothes","saved","rejected"].forEach(function(name){
+if(!database.objectStoreNames.contains(name)){
+database.createObjectStore(name,{keyPath:"id"});
+}
+});
+};
+request.onsuccess=function(){resolve(request.result)};
+request.onerror=function(){reject(request.error)};
+});
 }
 
-function getAll(store) {
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(store)
-      .objectStore(store).getAll();
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+function getAll(store){
+return new Promise(function(resolve,reject){
+var request=db.transaction(store).objectStore(store).getAll();
+request.onsuccess=function(){resolve(request.result)};
+request.onerror=function(){reject(request.error)};
+});
 }
 
-function saveItem(store, item) {
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(store, "readwrite")
-      .objectStore(store).put(item);
-
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error);
-  });
+function saveItem(store,item){
+return new Promise(function(resolve,reject){
+var request=db.transaction(store,"readwrite").objectStore(store).put(item);
+request.onsuccess=function(){resolve()};
+request.onerror=function(){reject(request.error)};
+});
 }
 
-function deleteItem(store, id) {
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(store, "readwrite")
-      .objectStore(store).delete(id);
-
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error);
-  });
+function deleteItem(store,id){
+return new Promise(function(resolve,reject){
+var request=db.transaction(store,"readwrite").objectStore(store).delete(id);
+request.onsuccess=function(){resolve()};
+request.onerror=function(){reject(request.error)};
+});
 }
 
-/ IMAGES /
-
-function imageURL(item) {
-  if (!imageURLs.has(item.id)) {
-    imageURLs.set(
-      item.id,
-      URL.createObjectURL(item.photo)
-    );
-  }
-
-  return imageURLs.get(item.id);
+function imageURL(item){
+if(!imageURLs.has(item.id)){
+imageURLs.set(item.id,URL.createObjectURL(item.photo));
+}
+return imageURLs.get(item.id);
 }
 
-function outfitKey(pieces) {
-  return pieces.map(p => p.id).sort().join("-");
+function outfitKey(pieces){
+return pieces.map(function(p){return p.id}).sort().join("-");
 }
 
-/ AJOUTER DES VETEMENTS /
-
-async function addClothes() {
-  const files = document.getElementById("photo").files;
-  const category = document.getElementById("category").value;
-  const message = document.getElementById("uploadMessage");
-
-  if (!files.length) {
-    message.textContent = "Sélectionne au moins une photo.";
-    return;
-  }
-
-  message.textContent = "Importation en cours...";
-
-  try {
-    for (const file of files) {
-      if (!file.type.startsWith("image/")) continue;
-
-      const item = {
-        id: crypto.randomUUID(),
-        category: category,
-        photo: file
-      };
-
-      await saveItem("clothes", item);
-      clothes.push(item);
-    }
-
-    document.getElementById("photo").value = "";
-
-    message.textContent = "Vêtements ajoutés !";
-
-    renderClothes();
-    generateOutfits();
-
-  } catch (error) {
-    console.error(error);
-    message.textContent =
-      "Erreur lors de l'importation des photos.";
-  }
+async function addClothes(){
+var files=document.getElementById("photo").files;
+var category=document.getElementById("category").value;
+var message=document.getElementById("uploadMessage");
+if(!files.length){
+message.textContent="Sélectionne au moins une photo.";
+return;
+}
+message.textContent="Importation...";
+try{
+for(var i=0;i<files.length;i++){
+var file=files[i];
+if(!file.type.startsWith("image/"))continue;
+var item={
+id:crypto.randomUUID(),
+category:category,
+photo:file,
+color:"Non analysée"
+};
+await saveItem("clothes",item);
+clothes.push(item);
+}
+document.getElementById("photo").value="";
+message.textContent="Vêtements ajoutés !";
+renderClothes();
+generateOutfits();
+}catch(error){
+console.error(error);
+message.textContent="Erreur lors de l'importation.";
+}
 }
 
-/ AFFICHER LE DRESSING /
-
-function renderClothes() {
-  const container = document.getElementById("clothes");
-
-  document.getElementById("clothesCount").textContent =
-    clothes.length;
-
-  if (!clothes.length) {
-    container.innerHTML =
-      '<p class="empty">Aucun vêtement ajouté.</p>';
-    return;
-  }
-
-  container.innerHTML = clothes.map(item => 
-    <div class="item">
-      <img src="${imageURL(item)}" alt="${item.category}">
-      <p>${item.category}</p>
-      <button class="danger"
-        onclick="removeClothing('${item.id}')">
-        Supprimer
-      </button>
-    </div>
-  ).join("");
+function renderClothes(){
+var container=document.getElementById("clothes");
+document.getElementById("clothesCount").textContent=clothes.length;
+container.innerHTML="";
+if(!clothes.length){
+container.textContent="Aucun vêtement ajouté.";
+return;
+}
+clothes.forEach(function(item){
+var box=document.createElement("div");
+box.className="item";
+var img=document.createElement("img");
+img.src=imageURL(item);
+img.alt=item.category;
+var label=document.createElement("p");
+label.textContent=item.category;
+var button=document.createElement("button");
+button.className="danger";
+button.textContent="Supprimer";
+button.onclick=function(){removeClothing(item.id)};
+box.appendChild(img);
+box.appendChild(label);
+box.appendChild(button);
+container.appendChild(box);
+});
 }
 
-/ SUPPRIMER UN VETEMENT /
-
-async function removeClothing(id) {
-  if (!confirm("Supprimer ce vêtement ?")) return;
-
-  await deleteItem("clothes", id);
-
-  clothes = clothes.filter(item => item.id !== id);
-
-  if (imageURLs.has(id)) {
-    URL.revokeObjectURL(imageURLs.get(id));
-    imageURLs.delete(id);
-  }
-
-  for (const entry of saved.filter(
-    x => x.pieceIds.includes(id)
-  )) {
-    await deleteItem("saved", entry.id);
-  }
-
-  for (const entry of rejected.filter(
-    x => x.pieceIds.includes(id)
-  )) {
-    await deleteItem("rejected", entry.id);
-  }
-
-  saved = saved.filter(x => !x.pieceIds.includes(id));
-  rejected = rejected.filter(x => !x.pieceIds.includes(id));
-
-  renderClothes();
-  generateOutfits();
-  renderCollections();
+async function removeClothing(id){
+if(!confirm("Supprimer ce vêtement ?"))return;
+await deleteItem("clothes",id);
+clothes=clothes.filter(function(x){return x.id!==id});
+if(imageURLs.has(id)){
+URL.revokeObjectURL(imageURLs.get(id));
+imageURLs.delete(id);
+}
+var affectedSaved=saved.filter(function(x){return x.pieceIds.includes(id)});
+var affectedRejected=rejected.filter(function(x){return x.pieceIds.includes(id)});
+for(var i=0;i<affectedSaved.length;i++){
+await deleteItem("saved",affectedSaved[i].id);
+}
+for(var j=0;j<affectedRejected.length;j++){
+await deleteItem("rejected",affectedRejected[j].id);
+}
+saved=saved.filter(function(x){return !x.pieceIds.includes(id)});
+rejected=rejected.filter(function(x){return !x.pieceIds.includes(id)});
+renderClothes();
+generateOutfits();
+renderCollections();
 }
 
-/ GENERER LES TENUES /
-
-function generateOutfits() {
-  const tops = clothes.filter(c => c.category === "Haut");
-  const bottoms = clothes.filter(c => c.category === "Bas");
-  const shoes = clothes.filter(c => c.category === "Chaussures");
-  const jackets = clothes.filter(c => c.category === "Veste");
-  const accessories = clothes.filter(
-    c => c.category === "Accessoire"
-  );
-
-  outfits = [];
-
-  const savedKeys = new Set(saved.map(s => s.id));
-
-  for (const top of tops) {
-    for (const bottom of bottoms) {
-      for (const shoe of shoes) {
-
-        const basic = [top, bottom, shoe];
-
-        if (!savedKeys.has(outfitKey(basic))) {
-          outfits.push(basic);
-        }
-
-        for (const jacket of jackets) {
-          const combination = [...basic, jacket];
-
-          if (!savedKeys.has(outfitKey(combination))) {
-            outfits.push(combination);
-          }
-        }
-
-        for (const accessory of accessories) {
-          const combination = [...basic, accessory];
-
-          if (!savedKeys.has(outfitKey(combination))) {
-            outfits.push(combination);
-          }
-        }
-      }
-    }
-  }
-
-  // Mélange des combinaisons
-  for (let i = outfits.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [outfits[i], outfits[j]] = [outfits[j], outfits[i]];
-  }
-
-  current = 0;
-  renderOutfit();
+function generateOutfits(){
+var tops=clothes.filter(function(x){return x.category==="Haut"});
+var bottoms=clothes.filter(function(x){return x.category==="Bas"});
+var shoes=clothes.filter(function(x){return x.category==="Chaussures"});
+var jackets=clothes.filter(function(x){return x.category==="Veste"});
+var accessories=clothes.filter(function(x){return x.category==="Accessoire"});
+var savedKeys=new Set(saved.map(function(x){return x.id}));
+outfits=[];
+tops.forEach(function(top){
+bottoms.forEach(function(bottom){
+shoes.forEach(function(shoe){
+var basic=[top,bottom,shoe];
+if(!savedKeys.has(outfitKey(basic)))outfits.push(basic);
+jackets.forEach(function(jacket){
+var combination=basic.concat([jacket]);
+if(!savedKeys.has(outfitKey(combination)))outfits.push(combination);
+});
+accessories.forEach(function(accessory){
+var combination=basic.concat([accessory]);
+if(!savedKeys.has(outfitKey(combination)))outfits.push(combination);
+});
+});
+});
+});
+for(var i=outfits.length-1;i>0;i--){
+var j=Math.floor(Math.random()(i+1));
+var temp=outfits[i];
+outfits[i]=outfits[j];
+outfits[j]=temp;
+}
+current=0;
+renderOutfit();
 }
 
-/ AFFICHER UNE TENUE /
-
-function outfitHTML(pieces) {
-  return 
-    <div class="grid">
-      ${pieces.map(p => 
-        <div class="item">
-          <img src="${imageURL(p)}" alt="${p.category}">
-          <p>${p.category}</p>
-        </div>
-      ).join("")}
-    </div>
-  ;
+function makeOutfitElement(pieces){
+var grid=document.createElement("div");
+grid.className="grid";
+pieces.forEach(function(p){
+var box=document.createElement("div");
+box.className="item";
+var img=document.createElement("img");
+img.src=imageURL(p);
+img.alt=p.category;
+var label=document.createElement("p");
+label.textContent=p.category;
+box.appendChild(img);
+box.appendChild(label);
+grid.appendChild(box);
+});
+return grid;
 }
 
-function renderOutfit() {
-  const container = document.getElementById("outfit");
-
-  if (!outfits[current]) {
-    container.innerHTML = 
-      <p class="empty">
-        Aucune tenue disponible pour le moment.
-        Ajoute au moins un haut, un bas et une paire
-        de chaussures dans ton dressing.
-      </p>
-    ;
-    return;
-  }
-
-  container.innerHTML = outfitHTML(outfits[current]);
-
-  document.getElementById("message").textContent =
-    "Tenue " + (current + 1) + " sur " + outfits.length;
+function renderOutfit(){
+var container=document.getElementById("outfit");
+container.innerHTML="";
+if(!outfits[current]){
+var text=document.createElement("p");
+text.className="empty";
+text.textContent="Aucune tenue disponible. Ajoute un haut, un bas et des chaussures dans ton dressing.";
+container.appendChild(text);
+document.getElementById("message").textContent="";
+return;
+}
+container.appendChild(makeOutfitElement(outfits[current]));
+document.getElementById("message").textContent="Tenue "+(current+1)+" sur "+outfits.length;
 }
 
-/ SWIPE GAUCHE / DROITE /
-
-async function vote(liked) {
-  const pieces = outfits[current];
-
-  if (!pieces) return;
-
-  const entry = {
-    id: outfitKey(pieces),
-    pieceIds: pieces.map(p => p.id),
-    date: Date.now()
-  };
-
-  try {
-    if (liked) {
-      await saveItem("saved", entry);
-
-      saved = saved.filter(s => s.id !== entry.id);
-      saved.push(entry);
-
-    } else {
-      await saveItem("rejected", entry);
-
-      rejected = rejected.filter(r => r.id !== entry.id);
-      rejected.push(entry);
-    }
-
-    current++;
-
-    renderOutfit();
-    renderCollections();
-
-  } catch (error) {
-    console.error(error);
-    alert("Impossible de sauvegarder cette tenue.");
-  }
+async function vote(liked){
+var pieces=outfits[current];
+if(!pieces)return;
+var entry={
+id:outfitKey(pieces),
+pieceIds:pieces.map(function(p){return p.id}),
+date:Date.now()
+};
+try{
+if(liked){
+await saveItem("saved",entry);
+saved=saved.filter(function(x){return x.id!==entry.id});
+saved.push(entry);
+}else{
+await saveItem("rejected",entry);
+rejected=rejected.filter(function(x){return x.id!==entry.id});
+rejected.push(entry);
+}
+current++;
+renderOutfit();
+renderCollections();
+}catch(error){
+console.error(error);
+alert("Impossible de sauvegarder la tenue.");
+}
 }
 
-/ COLLECTIONS /
-
-function findPieces(entry) {
-  return entry.pieceIds
-    .map(id => clothes.find(c => c.id === id))
-    .filter(Boolean);
+function findPieces(entry){
+return entry.pieceIds.map(function(id){
+return clothes.find(function(x){return x.id===id});
+}).filter(Boolean);
 }
 
-function renderCollections() {
-  const favorites = document.getElementById("savedOutfits");
-  const later = document.getElementById("rejectedOutfits");
-
-  favorites.innerHTML = saved.length
-    ? saved.map(entry => 
-        <div class="card">
-          ${outfitHTML(findPieces(entry))}
-          <button class="danger"
-            onclick="removeFavorite('${entry.id}')">
-            Retirer des favoris
-          </button>
-        </div>
-      ).join("")
-    : '<p class="empty">Aucune tenue sauvegardée.</p>';
-
-  later.innerHTML = rejected.length
-    ? rejected.map(entry => 
-        <div class="card">
-          ${outfitHTML(findPieces(entry))}
-        </div>
-      ).join("")
-    : '<p class="empty">Aucune tenue à recombiner.</p>';
+function renderCollections(){
+var favorites=document.getElementById("savedOutfits");
+var later=document.getElementById("rejectedOutfits");
+favorites.innerHTML="";
+later.innerHTML="";
+if(!saved.length)favorites.textContent="Aucune tenue sauvegardée.";
+if(!rejected.length)later.textContent="Aucune tenue à recombiner.";
+saved.forEach(function(entry){
+var card=document.createElement("div");
+card.className="card";
+card.appendChild(makeOutfitElement(findPieces(entry)));
+var button=document.createElement("button");
+button.className="danger";
+button.textContent="Retirer des favoris";
+button.onclick=function(){removeFavorite(entry.id)};
+card.appendChild(button);
+favorites.appendChild(card);
+});
+rejected.forEach(function(entry){
+var card=document.createElement("div");
+card.className="card";
+card.appendChild(makeOutfitElement(findPieces(entry)));
+later.appendChild(card);
+});
 }
 
-async function removeFavorite(id) {
-  await deleteItem("saved", id);
-
-  saved = saved.filter(entry => entry.id !== id);
-
-  renderCollections();
-  generateOutfits();
+async function removeFavorite(id){
+await deleteItem("saved",id);
+saved=saved.filter(function(x){return x.id!==id});
+renderCollections();
+generateOutfits();
 }
 
-function retryOutfits() {
-  generateOutfits();
-  show("discover");
+function retryOutfits(){
+generateOutfits();
+show("discover");
 }
 
-/ NAVIGATION /
-
-function show(section) {
-  const sections = [
-    "discover",
-    "wardrobe",
-    "favorites",
-    "later"
-  ];
-
-  sections.forEach(id => {
-    document.getElementById(id).classList.add("hidden");
-    document.getElementById("nav-" + id)
-      .classList.remove("active");
-  });
-
-  document.getElementById(section).classList.remove("hidden");
-
-  document.getElementById("nav-" + section)
-    .classList.add("active");
-
-  if (section === "favorites" || section === "later") {
-    renderCollections();
-  }
+function show(section){
+["discover","wardrobe","favorites","later"].forEach(function(id){
+document.getElementById(id).classList.add("hidden");
+document.getElementById("nav-"+id).classList.remove("active");
+});
+document.getElementById(section).classList.remove("hidden");
+document.getElementById("nav-"+section).classList.add("active");
+if(section==="favorites"||section==="later")renderCollections();
 }
 
-/ INITIALISATION */
-
-async function initialize() {
-  try {
-    db = await openDatabase();
-
-    [clothes, saved, rejected] = await Promise.all([
-      getAll("clothes"),
-      getAll("saved"),
-      getAll("rejected")
-    ]);
-
-    renderClothes();
-    generateOutfits();
-    renderCollections();
-
-  } catch (error) {
-    console.error(error);
-
-    document.getElementById("message").textContent =
-      "Erreur de chargement du dressing. Vérifie que Safari autorise le stockage local.";
-  }
+async function initialize(){
+try{
+db=await openDatabase();
+var results=await Promise.all([
+getAll("clothes"),
+getAll("saved"),
+getAll("rejected")
+]);
+clothes=results[0];
+saved=results[1];
+rejected=results[2];
+renderClothes();
+generateOutfits();
+renderCollections();
+}catch(error){
+console.error(error);
+document.getElementById("message").textContent="Erreur de chargement du stockage local.";
+}
 }
 
 initialize();
 </script>
-
 </body>
 </html>
