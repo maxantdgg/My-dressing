@@ -369,18 +369,23 @@ function renderCollections() {
 }
 
 function show(section) {
-  ["discover", "wardrobe", "favorites", "later"]
-    .forEach(id => {
-      document.getElementById(id).classList.add("hidden");
-    });
+  alert("Bouton activé : " + section);
 
-  document.getElementById(section).classList.remove("hidden");
+  const sections = [
+    "discover",
+    "wardrobe",
+    "favorites",
+    "later"
+  ];
 
-  if (section === "favorites" || section === "later") {
-    renderCollections();
-  }
+  sections.forEach(id => {
+    document.getElementById(id).style.display = "none";
+  });
+
+  document.getElementById(section).style.display = "block";
 }
 
+  
 async function initialize() {
   try {
     db = await openDatabase();
